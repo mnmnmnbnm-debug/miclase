@@ -914,7 +914,7 @@ function vSug(){if(!(S.role==="vivo"||S.role==="oyente"))return "";const t=(type
   <textarea id="sugTxt" maxlength="1500" placeholder="Escribe aquí tu sugerencia o lo que te gustaría…">${esc(sg.txt)}</textarea>
   <div class="sugfoot"><span class="muted" style="font-size:12.5px">Solo lo lee el profesor.</span><button class="btn" data-act="sugSend" ${sg.busy?"disabled":""}>${sg.busy?"Enviando…":"Enviar sugerencia"}</button></div></div>`}
 function hoyHangul(){const g=GRP.find(x=>x.id===ANA.gid);if(!g||!g.hangul)return "";const D=grpDates(g);if(D.length&&TODAY>D[0])return "";
-  return `<div class="card soft span2"><div class="stack"><b>✏️ Antes de tu primera clase: conoce el Hangul</b><span class="muted">El Hangul es el alfabeto coreano. Toca cada letra para escuchar cómo suena y arma tus primeras sílabas. ¡Con 10 minutos al día vas a llegar con ventaja a la clase!</span></div></div>${vJamo()}${vBuild()}`}
+  return `<div class="card soft span2"><div class="stack"><b>✏️ Antes de tu primera clase: conoce el Hangul</b><span class="muted">El Hangul es el alfabeto coreano. Toca cada letra para escuchar cómo suena y arma tus primeras sílabas. ¡Con 10 minutos al día vas a llegar con ventaja a la clase!</span></div></div>${vJamo()}`}
 function vHoy(){
   const a=S.attendance;
   return `
@@ -1782,21 +1782,28 @@ const HJ_N=[["기역","giyeok"],["쌍기역","ssang-giyeok"],["니은","nieun"],
 const VGRP=[["1. Vocales básicas · 기본 모음",[0,4,8,13,18,20]],["2. ㅔ · ㅐ",[5,1]],["3. Con y · ㅑ ㅕ ㅛ ㅠ ㅒ ㅖ",[2,6,12,17,3,7]],["4. Diptongos · 이중 모음",[9,10,11,14,15,16,19]]];
 const FIN7=[["ㄱ","k","ㄱ ㅋ ㄲ","책","libro",["ㄳ","ㄺ"]],["ㄴ","n","ㄴ","산","montaña",["ㄵ","ㄶ"]],["ㄷ","t","ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ","옷","ropa",[]],["ㄹ","l","ㄹ","물","agua",["ㄼ","ㄽ","ㄾ","ㅀ"]],["ㅁ","m","ㅁ","밤","noche",["ㄻ"]],["ㅂ","p","ㅂ ㅍ","밥","arroz",["ㄿ","ㅄ"]],["ㅇ","ng","ㅇ","방","cuarto",[]]].map(g=>[g[0],g[1],g[2].split(" "),g[3],g[4],g[5]]);
 const LAY={v:{n:"Consonante + vocal vertical",ex:"가",m:[0,4,20,1,5,2,6,3,7],f:false},h:{n:"Consonante + vocal horizontal",ex:"고",m:[8,13,18,12,17],f:false},vf:{n:"Vertical + final (받침)",ex:"각",m:[0,4,20,1,5,2,6,3,7],f:true},hf:{n:"Horizontal + final (받침)",ex:"곡",m:[8,13,18,12,17],f:true}};
-function vJamo(){const t=GT.jt||"c",L=t==="c"?HJ_I:HJ_M;
+const JT=[["v1","① 모음 · Vocales simples"],["c1","② 자음 ㄱ–ㅈ · Consonantes"],["b","③ 합치기 · Arma sílabas"],["c2","④ 된소리 · Tensas y aspiradas"],["v2","⑤ 이중모음 · Vocales compuestas"],["f","⑥ 받침 · Finales (7 sonidos)"],["g","⑦ 겹받침 · Finales dobles (11)"]];
+const jtCur=()=>JT.some(x=>x[0]===GT.jt)?GT.jt:"v1";
+const jtBar=()=>{const t=jtCur();return `<div class="row"><h3>Aprende las letras</h3></div><div class="muted" style="font-size:12.5px">Sigue el orden de la clase: del ① al ⑦.</div><div class="seg" role="group" aria-label="Paso" style="flex-wrap:wrap">${JT.map(x=>`<button data-act="gJt" data-v="${x[0]}" aria-pressed="${t===x[0]}">${x[1]}</button>`).join("")}</div>`};
+const CG1=[["Consonantes básicas · 기본 자음 (ㄱ–ㅈ)",[0,2,3,5,6,7,9,11,12]]];
+const CG2=[["Aspiradas · 거센소리 (con más aire)",[14,15,16,17,18]],["Tensas · 된소리 (쌍자음)",[1,4,8,10,13]]];
+const JNOTE={v1:"Las vocales se nombran con su propio sonido: 아, 어, 오… La ㅇ de adelante no suena.",c1:"Cada consonante tiene nombre (기역, 니은…). Arriba la escuchas con ㅏ: 가, 나, 다…",c2:"ㅊ ㅋ ㅌ ㅍ ㅎ llevan más aire. ㄲ ㄸ ㅃ ㅆ ㅉ son tensas y se llaman 쌍 (doble).",v2:"Las vocales compuestas juntan dos sonidos: ㅣ+ㅏ → ㅑ (ya), ㅗ+ㅏ → ㅘ (wa)."};
+function jCard(kind,j){const c=kind==="c",x=c?HJ_I[j]:HJ_M[j],nm=c?HJ_N[j]:[hjSyl(11,j,0),HJ_M[j][1]],snd=c?hjSyl(j,0,0):hjSyl(11,j,0);
+  return `<div class="jset"><button class="jl jtop" data-act="gJsay" data-t="${snd}" aria-label="Sonido de ${x[0]}"><b class="ko">${x[0]}</b><span>${c?(x[1]||"muda / ng"):x[1]}</span></button><button class="jl jbot" data-act="gJsay" data-t="${nm[0]}" aria-label="Nombre ${nm[0]}"><em class="ko">${nm[0]}</em><small>${nm[1]}</small></button></div>`}
+function vJamo(){const t=jtCur();
   if(t==="g")return vGyeop();
-  if(t==="f")return `<div class="card span2"><div class="row"><h3>Aprende las letras</h3><div class="seg" role="group" aria-label="Tipo de letra"><button data-act="gJt" data-v="c" aria-pressed="false">자음 · Consonantes (19)</button><button data-act="gJt" data-v="m" aria-pressed="false">모음 · Vocales (21)</button><button data-act="gJt" data-v="f" aria-pressed="true">받침 · Finales (7 sonidos)</button><button data-act="gJt" data-v="g" aria-pressed="false">겹받침 · Dobles (11)</button></div></div>
+  if(t==="f")return `<div class="card span2">${jtBar()}
   <div class="muted">Al final de la sílaba (받침) solo hay <b>7 sonidos</b>. Las letras de cada caja suenan igual: toca y compara.</div>
   <div class="fgrid">${FIN7.map(g=>`<div class="fset"><div class="fhead"><b class="ko">[${g[0]}]</b><span>${g[1]}</span><button class="fex ko" data-act="gJsay" data-t="${g[3]}">${g[3]} <small>${g[4]}</small></button></div>
     <div class="fchips">${g[2].map(x=>`<button class="fc ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>
     ${g[5].length?`<div class="fcl"><span class="hjlab">Dobles (겹받침):</span> ${g[5].map(x=>`<button class="fc sm ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>`:""}</div>`).join("")}</div>
   <div class="muted" style="font-size:12.5px">Ejemplo: 악, 앜, 앆 se escriben diferente pero las tres suenan [악]. Si después viene una vocal, el sonido original regresa (책이 → [채기]).</div></div>`;
-  return `<div class="card span2"><div class="row"><h3>Aprende las letras</h3><div class="seg" role="group" aria-label="Consonantes o vocales"><button data-act="gJt" data-v="c" aria-pressed="${t==="c"}">자음 · Consonantes (19)</button><button data-act="gJt" data-v="m" aria-pressed="${t==="m"}">모음 · Vocales (21)</button><button data-act="gJt" data-v="f" aria-pressed="${t==="f"}">받침 · Finales (7 sonidos)</button><button data-act="gJt" data-v="g" aria-pressed="false">겹받침 · Dobles (11)</button></div></div>
+  if(t==="b")return `<div class="card span2">${jtBar()}<div class="muted">Junta una consonante y una vocal para formar una sílaba: ㄱ + ㅏ = 가, ㄴ + ㅗ = 노.</div></div>${vBuild()}`;
+  const kind=t[0],G=t==="v1"?VGRP.slice(0,2):t==="v2"?VGRP.slice(2):t==="c1"?CG1:CG2;
+  return `<div class="card span2">${jtBar()}
   <div class="muted">Arriba: el sonido de la letra. Abajo: su nombre. Toca cada uno para escucharlo.</div>
-  ${(()=>{const card=j=>{const x=L[j],nm=t==="c"?HJ_N[j]:[hjSyl(11,j,0),HJ_M[j][1]],snd=t==="c"?hjSyl(j,0,0):hjSyl(11,j,0);
-      return `<div class="jset"><button class="jl jtop" data-act="gJsay" data-t="${snd}" aria-label="Sonido de ${x[0]}"><b class="ko">${x[0]}</b><span>${t==="c"?(x[1]||"muda / ng"):x[1]}</span></button><button class="jl jbot" data-act="gJsay" data-t="${nm[0]}" aria-label="Nombre ${nm[0]}"><em class="ko">${nm[0]}</em><small>${nm[1]}</small></button></div>`};
-    if(t==="c")return `<div class="jgrid">${L.map((x,j)=>card(j)).join("")}</div>`;
-    return VGRP.map(g=>`<div class="hjlab">${g[0]}</div><div class="jgrid">${g[1].map(card).join("")}</div>`).join("")})()}
-  <div class="muted" style="font-size:12.5px">${t==="c"?"Cada consonante tiene nombre (기역, 니은…). ㄲ ㄸ ㅃ ㅆ ㅉ se llaman 쌍 (doble).":"Las vocales se nombran con su propio sonido: 아, 어, 오…"}</div></div>`}
+  ${G.map(g=>`<div class="hjlab">${g[0].replace(/^\d+\.\s*/,"")}</div><div class="jgrid">${g[1].map(j=>jCard(kind,j)).join("")}</div>`).join("")}
+  <div class="muted" style="font-size:12.5px">${JNOTE[t]}</div></div>`}
 function vBuild(){const L=LAY[GT.lay||"v"],h=hjInfo(),{i,m,f}=GT.syl,I=HJ_I[i][0],M=HJ_M[m][0],F=HJ_F[f];
   const box=k=>`<div class="lay lay-${k}">${k==="v"||k==="vf"?`<i class="c">C</i><i class="m">V</i>`:`<i class="c">C</i><i class="m">V</i>`}${k.endsWith("f")?`<i class="f">F</i>`:""}</div>`;
   const big=`<div class="lay big lay-${GT.lay||"v"}"><i class="c ko">${I}</i><i class="m ko">${M}</i>${L.f?`<i class="f ko">${F||"?"}</i>`:""}</div>`;
@@ -1814,7 +1821,6 @@ function vGPrac(){
   const all=HG_V.concat(HG_C),c=all[GT.card%all.length],q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
   return `<h2>Práctica</h2><div class="muted">Muestra gratis · Hangul básico</div>
   ${vJamo()}
-  ${vBuild()}
   <div class="card">
     <div class="row"><h3>Mini quiz · ¿Cómo se lee?</h3>${GT.done?`<span class="pill p-ok">${score}/5</span>`:""}</div>
     <div class="stack">${q.map((x,i)=>`<div><b class="ko" style="font-size:22px">${x.k}</b><div class="gopts">${x.opts.map(o=>{const pick=GT.ans[i]===o,cls=GT.done?(o===x.ans?"right":pick?"wrong":""):"";return `<button class="opt ${cls}" aria-pressed="${pick}" data-act="gAns" data-i="${i}" data-o="${o}" ${GT.done?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("")}</div>
@@ -1837,7 +1843,7 @@ const GYEOP=[
  ["ㅄ","ㅂ","izq",[["값","갑","precio"],["없다","업따","no haber"]],[["값이","갑씨"],["없어요","업써요"]]]];
 const GQ=[["값","갑",["갑","갓","값"]],["닭","닥",["달","닥","답"]],["많아요","마나요",["만아요","마나요","만하요"]],["읽어요","일거요",["이거요","일거요","익어요"]],["앉아요","안자요",["안자요","아나요","앚아요"]]];
 function vGyeop(){const q=GT.gq||{};
-  return `<div class="card span2"><div class="row"><h3>Aprende las letras</h3><div class="seg" role="group" aria-label="Tipo de letra"><button data-act="gJt" data-v="c" aria-pressed="false">자음 · Consonantes (19)</button><button data-act="gJt" data-v="m" aria-pressed="false">모음 · Vocales (21)</button><button data-act="gJt" data-v="f" aria-pressed="false">받침 · Finales (7 sonidos)</button><button data-act="gJt" data-v="g" aria-pressed="true">겹받침 · Dobles (11)</button></div></div>
+  return `<div class="card span2">${jtBar()}
   <div class="muted">Un 겹받침 son <b>dos consonantes</b> al final de la sílaba. <b>Antes de consonante</b> (o al final) solo se lee <b>una</b>. <b>Antes de vocal</b> se leen las dos: la segunda pasa a la siguiente sílaba.</div>
   <div class="note">Regla fácil: casi siempre se lee la de la <b>izquierda</b>. Se lee la de la <b>derecha</b> solo con <b class="ko">ㄺ ㄻ ㄿ</b>.</div>
   <div class="ggrid">${GYEOP.map(g=>`<div class="gset"><div class="gtop"><b class="ko">${g[0]}</b><span class="ko">→ [${g[1]}]</span><span class="gside">${g[2]==="izq"?"izquierda":"derecha"}</span></div>
