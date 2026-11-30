@@ -84,6 +84,7 @@ h3{margin:0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spaci
 .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:13px;color:#fff}
 .box.on{background:var(--ok);border-color:var(--ok)}
 .notice{border-left:3px solid var(--accent);padding:2px 0 2px 10px;font-size:13.5px}
+.card:has(>.notice){grid-template-columns:minmax(0,1fr)}.card>.notice{text-align:left!important;min-width:0;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
 textarea,input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 textarea{min-height:84px;resize:vertical}
 label{font-size:12.5px;font-weight:600;color:var(--ink2);display:grid;gap:4px}
