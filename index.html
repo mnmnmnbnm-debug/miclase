@@ -2323,13 +2323,14 @@ function loginBox(msg){
 }
 function logout(){try{localStorage.removeItem("mc_tok");localStorage.removeItem("mc_was");localStorage.removeItem("mc_data")}catch(e){}TOK=null;ME=null;try{google.accounts.id.disableAutoSelect()}catch(e){}location.reload()}
 /* Volver al último lugar al recargar (mismo correo, menos de 12 h) */
-const NAVK="mc_nav";
+const NAVK="mc_nav"+(/[?&]as=student/.test(location.search)?"_stu":/[?&]as=guest/.test(location.search)?"_g":"");
 function tokMail(){try{return JSON.parse(decodeURIComponent(escape(atob(TOK.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))))).email||""}catch(e){return ""}}
 function navSave(){if(!TOK||!S.role||S.role==="guest")return;try{localStorage.setItem(NAVK,JSON.stringify({m:tokMail(),at:Date.now(),role:S.role,admin:!!S.admin,who:S.who,tab:S.tab,profTab:S.profTab,cls:S.clsView?{n:S.clsView.n,mode:S.clsView.mode}:null,pcls:S.pcls,y:window.scrollY}))}catch(e){}}
 function navRestore(){let v=null;try{v=JSON.parse(localStorage.getItem(NAVK)||"null")}catch(e){}
   if(!v||v.m!==tokMail()||Date.now()-v.at>12*36e5)return;
   try{
-    if(S.role==="prof"){
+    if(S.admin&&v.admin&&v.who&&GRP.some(g=>g.id===v.who.g)&&(v.role==="vivo"||v.role==="oyente")){S.role=v.role;S.account.plan=v.role;S.who=v.who;S.inClass=false;applyWho()}
+    else if(S.role==="prof"){
       if(v.admin&&v.who&&GRP.some(g=>g.id===v.who.g)&&(v.role==="vivo"||v.role==="oyente")){S.admin=true;S.role=v.role;S.account.plan=v.role;S.who=v.who;S.inClass=false;applyWho()}
       else if(v.role==="prof"&&v.profTab)S.profTab=v.profTab}
     if(S.role==="vivo"||S.role==="oyente"){
