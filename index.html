@@ -2310,6 +2310,22 @@ function loginBox(msg){
   draw();
 }
 function logout(){try{localStorage.removeItem("mc_tok");localStorage.removeItem("mc_was");localStorage.removeItem("mc_data")}catch(e){}TOK=null;ME=null;try{google.accounts.id.disableAutoSelect()}catch(e){}location.reload()}
+/* Volver al último lugar al recargar (mismo correo, menos de 12 h) */
+const NAVK="mc_nav";
+function tokMail(){try{return JSON.parse(decodeURIComponent(escape(atob(TOK.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))))).email||""}catch(e){return ""}}
+function navSave(){if(!TOK||!S.role||S.role==="guest")return;try{localStorage.setItem(NAVK,JSON.stringify({m:tokMail(),at:Date.now(),role:S.role,admin:!!S.admin,who:S.who,tab:S.tab,profTab:S.profTab,cls:S.clsView?{n:S.clsView.n,mode:S.clsView.mode}:null,pcls:S.pcls,y:window.scrollY}))}catch(e){}}
+function navRestore(){let v=null;try{v=JSON.parse(localStorage.getItem(NAVK)||"null")}catch(e){}
+  if(!v||v.m!==tokMail()||Date.now()-v.at>12*36e5)return;
+  try{
+    if(S.role==="prof"){
+      if(v.admin&&v.who&&GRP.some(g=>g.id===v.who.g)&&(v.role==="vivo"||v.role==="oyente")){S.admin=true;S.role=v.role;S.account.plan=v.role;S.who=v.who;S.inClass=false;applyWho()}
+      else if(v.role==="prof"&&v.profTab)S.profTab=v.profTab}
+    if(S.role==="vivo"||S.role==="oyente"){
+      if(v.tab)S.tab=v.tab;
+      if(v.pcls&&CLASSES.some(c=>c.n===v.pcls))S.pcls=v.pcls;
+      if(v.cls&&CLASSES.some(c=>c.n===v.cls.n)){S.clsView={n:v.cls.n,mode:v.cls.mode};S.reveal=new Set();if(v.cls.mode==="video")S.player={t:0,on:false,rate:1}}}
+    if(v.y)setTimeout(()=>window.scrollTo(0,v.y),350);
+  }catch(e){console.warn("navRestore",e)}}
 function start(){
   if(!API||!CID){$("#screen").innerHTML=`<div class="realbar"><b>Falta configurar la app</b><div class="muted">Pon API_URL y CLIENT_ID en config.js</div></div>`;return}
   if(!TOK){let was=false;try{was=!PREV_GUEST&&localStorage.getItem("mc_was")==="1"}catch(e){}
@@ -2331,12 +2347,12 @@ function start(){
     if(m.role==="teacher"){window.__HWE=d.hwEdits||{};window.__QA=d.preguntas||{};window.__PW=d.palabras||{};Object.values(d.all||{}).forEach(loadGroup);try{applyTeacher(d)}catch(e){console.error(e)}S.role="prof";S.profTab="panel";
       const first=GRP.find(g=>g.st&&g.st.length)||GRP[0];S.who={g:first.id,n:first.st[0]||""};applyWho();
       if(/[?&]as=student/.test(location.search)){S.admin=true;S.role="vivo";S.account.plan="vivo";S.tab="hoy";S.inClass=false;applyWho()}
-      api("hwList").then(L=>{HWLIST=L||[];render()});render();return}
+      navRestore();api("hwList").then(L=>{HWLIST=L||[];render()});render();return}
     if(m.role==="student"&&d.group){window.__QA={[d.group.id]:d.preguntas||{}};window.__PW={[d.group.id]:d.palabras||{}};window.__CERTS=d.certs||[];loadGroup(d.group);const gid=ID_IN[m.gid]||m.gid;if(d.progreso)PROG[gid]=d.progreso;
       S.who={g:gid,n:m.sname||m.name};S.admin=false;S.role=m.plan==="oyente"?"oyente":"vivo";S.account.plan=S.role;S.tab="hoy";applyWho();
       Object.entries(d.hw||{}).forEach(([iso,v])=>{HWA[hwKey(gid,m.name,iso)]=v});
       (d.avisos||[]).forEach(a=>S.avisos&&S.avisos.unshift&&S.avisos.unshift({t:a.text,at:a.at}));
-      render();return}
+      navRestore();render();return}
     S.role="guest";S.gs=m.role==="former"?"ex":"new";S.tab="hoy";render();
   }).catch(e=>{if(/login|token/i.test(e.message))loginBox("Tu sesión terminó. Entra otra vez.");else $("#screen").innerHTML=`<div class="realbar"><b>No pudimos cargar tus clases</b><div class="muted">${esc(e.message)}</div><button class="btn sm" onclick="location.reload()">Reintentar</button></div>`});
 }
@@ -2407,6 +2423,7 @@ start();
     else return;
     popping=true;try{stopVid()}catch(e){}render();window.scrollTo(0,0)});
 })();
+(function(){const r1=render;render=function(){const o=r1.apply(this,arguments);navSave();return o};let t;addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(navSave,400)},{passive:true})})();
 /* Selector de tema: siempre justo arriba de la barra de pestañas (no la tapa) */
 (function(){const fit=()=>{const sp=document.querySelector(".skinpick"),t=document.getElementById("tabs");if(!sp||!t)return;const r=t.getBoundingClientRect();
   if(window.innerWidth<=700){sp.style.top="auto";sp.style.bottom=(r.top<window.innerHeight?window.innerHeight-r.top+8:16)+"px"}else{sp.style.bottom="";sp.style.top=""}};
