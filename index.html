@@ -678,7 +678,8 @@ const GROUPS = [
   {id:"int10",name:"Intensivo 10:00 · Lun, Mar y Mié",lvl:"",seats:null},
   {id:"sab9",name:"Sabatino 9:00",lvl:"",seats:null},{id:"sab11",name:"Sabatino 11:00",lvl:"",seats:null},
   {id:"sab13",name:"Sabatino 13:00",lvl:"",seats:null},{id:"sab15",name:"Sabatino 15:00",lvl:"",seats:null},
-  {id:"dom9",name:"Dominical 9:00",lvl:"",seats:null},{id:"dom10",name:"Dominical 10:00",lvl:"",seats:null},{id:"dom12",name:"Dominical 12:00",lvl:"",seats:null}
+  {id:"dom9",name:"Dominical 9:00",lvl:"",seats:null},{id:"dom10",name:"Dominical 10:00",lvl:"",seats:null},{id:"dom12",name:"Dominical 12:00",lvl:"",seats:null},
+  {id:"invierno7",name:"Invierno 8 semanas 7:00PM · Lun y Mié",lvl:"",seats:null}
 ];
 // ===== Hora local del visitante (clases definidas en hora CDMX = UTC-6, sin horario de verano)
 const VTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Mexico_City"}catch(e){return "America/Mexico_City"}})();
@@ -1411,7 +1412,8 @@ let GRP=[
  {id:"sab15",name:"Sabatino 15:00",days:[5],t:"15:00",e:"17:00",lv:"토",st:[]},
  {id:"dom9",name:"Dominical 9:00",days:[6],t:"09:00",e:"10:00",lv:"일",st:[]},
  {id:"dom10",name:"Dominical 10:00",days:[6],t:"10:00",e:"12:00",lv:"일",st:[]},
- {id:"dom12",name:"Dominical 12:00",days:[6],t:"12:00",e:"14:00",lv:"일",st:[]}
+ {id:"dom12",name:"Dominical 12:00",days:[6],t:"12:00",e:"14:00",lv:"일",st:[]},
+ {id:"invierno7",name:"Invierno 7:00PM",days:[0,2],t:"19:00",e:"20:00",lv:"주중",st:[]}
 ];
 let PRIVL=[];
 let PREPLY=[];
