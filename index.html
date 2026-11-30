@@ -1813,7 +1813,7 @@ const jtBar=()=>{const t=jtCur(),i=JT.findIndex(x=>x[0]===t),pv=JT[i-1],nx=JT[i+
 /* Videos de cada paso: se leen de hangul_videos.json (mismo sitio). Acepta YouTube, Google Drive o .mp4. Vacío = "próximamente". */
 let JVID={};
 function jvHtml(t){const e=JVID[t],u=String((e&&e.url)||e||"").trim(),ti=(e&&e.title)||"";
-  const box=h=>`<div style="position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000">${h}</div>${ti?`<div class="muted" style="font-size:12.5px">${esc(ti)}</div>`:""}`;
+  const rt=String((e&&e.ratio)||"16/9"),[rw,rh]=rt.split("/").map(Number),tall=rh>rw;const box=h=>`<div style="position:relative;width:100%;max-width:${tall?"340px":"760px"};margin:0 auto;aspect-ratio:${rw}/${rh};border-radius:14px;overflow:hidden;background:#000">${h}</div>${ti?`<div class="muted" style="font-size:12.5px">${esc(ti)}</div>`:""}`;
   const fr=s=>box(`<iframe src="${s}" title="Video del paso" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`);
   if(!u)return `<div class="card soft" style="text-align:center;padding:14px"><b>🎬 Video de este paso</b><div class="muted" style="font-size:12.5px">Muy pronto vas a ver aquí la explicación en video.</div></div>`;
   let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);if(m)return fr(`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`);
