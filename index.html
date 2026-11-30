@@ -1729,7 +1729,7 @@ function hjInfo(){const {i,m,f}=GT.syl,ch=hjSyl(i,m,f),fin=HJ_F[f],rep=fin?HJ_FS
   const notes=[];if(i===11)notes.push("ㅇ al inicio no suena.");if(fin&&rep!==fin)notes.push(`La final ${fin} se pronuncia [${rep}].`);if(fin==="ㅇ")notes.push("ㅇ al final suena “ng”.");
   return {ch,pr,rom,notes,diff:pr!==ch}}
 const GT={syl:{i:0,m:0,f:0},card:0,flip:false,quiz:null,ans:{},done:false,hw:"",showEx:false,open:false};
-function gQuiz(){return shuffle(HG_S).slice(0,5).map(s=>({k:s[0],ans:s[1],opts:shuffle([s[1],...shuffle(HG_S.filter(x=>x!==s)).slice(0,3).map(x=>x[1])])}))}
+function gQuiz(k){const L=(k&&QS[k])||HG_S;return shuffle(L).slice(0,5).map(s=>({k:s[0],ans:s[1],opts:shuffle([s[1],...shuffle(L.filter(x=>x!==s)).slice(0,3).map(x=>x[1])])}))}
 GT.quiz=gQuiz();
 const gUp=(t)=>`<div class="card soft gup"><div class="stack"><b>${t||"¿Te gustó? Esto es solo una probadita."}</b><span class="muted">Inscrito/a tienes todas las clases en vivo, grabaciones, tarjetas y quizzes de cada clase, tareas con corrección y constancia.</span><div class="row" style="justify-content:flex-start;gap:8px"><button class="btn sm" data-act="gPlans">Ver planes y precios</button><button class="btn sm alt" data-act="demo" data-msg="En la app real se abre WhatsApp para preguntar">Tengo una duda</button></div></div></div>`;
 const gLock=(t)=>`<div class="li glock">${IC.lock}<div><div>${t}</div><div class="muted">Disponible al inscribirte</div></div></div>`;
@@ -1814,7 +1814,25 @@ const CG2=[["Aspiradas · 거센소리 (con más aire)",[14,15,16,17,18]],["Tens
 const JNOTE={v1:"Las vocales se nombran con su propio sonido: 아, 어, 오… La ㅇ de adelante no suena.",c1:"Cada consonante tiene nombre (기역, 니은…). Arriba la escuchas con ㅏ: 가, 나, 다…",c2:"ㅊ ㅋ ㅌ ㅍ ㅎ llevan más aire. ㄲ ㄸ ㅃ ㅆ ㅉ son tensas y se llaman 쌍 (doble).",v2:"Las vocales compuestas juntan dos sonidos: ㅣ+ㅏ → ㅑ (ya), ㅗ+ㅏ → ㅘ (wa)."};
 function jCard(kind,j){const c=kind==="c",x=c?HJ_I[j]:HJ_M[j],nm=c?HJ_N[j]:[hjSyl(11,j,0),HJ_M[j][1]],snd=c?hjSyl(j,0,0):hjSyl(11,j,0);
   return `<div class="jset"><button class="jl jtop" data-act="gJsay" data-t="${snd}" aria-label="Sonido de ${x[0]}"><b class="ko">${x[0]}</b><span>${c?(x[1]||"muda / ng"):x[1]}</span></button><button class="jl jbot" data-act="gJsay" data-t="${nm[0]}" aria-label="Nombre ${nm[0]}"><em class="ko">${nm[0]}</em><small>${nm[1]}</small></button></div>`}
-function vJamo(){const t=jtCur();
+/* Mini quiz de cada paso: solo con lo que ya se aprendió hasta ese paso */
+const QS={
+ v1:[["아","a"],["어","eo"],["오","o"],["우","u"],["으","eu"],["이","i"]],
+ c1:[["가","ga"],["나","na"],["다","da"],["라","ra"],["마","ma"],["바","ba"],["사","sa"],["자","ja"],["고","go"],["누","nu"],["미","mi"],["서","seo"],["두","du"],["로","ro"],["지","ji"],["드","deu"]],
+ c2:[["까","kka"],["따","tta"],["빠","ppa"],["싸","ssa"],["짜","jja"],["차","cha"],["카","ka"],["타","ta"],["파","pa"],["하","ha"],["코","ko"],["토","to"],["쿠","ku"],["추","chu"],["뽀","ppo"],["씨","ssi"]],
+ v2:[["개","gae"],["네","ne"],["새","sae"],["야","ya"],["여","yeo"],["요","yo"],["유","yu"],["예","ye"],["얘","yae"],["와","wa"],["워","wo"],["의","ui"],["외","oe"],["위","wi"],["왜","wae"],["웨","we"],["과","gwa"],["뭐","mwo"],["쥐","jwi"],["돼","dwae"]],
+ f:[["밥","bap"],["산","san"],["물","mul"],["밤","bam"],["방","bang"],["옷","ot"],["책","chaek"],["국","guk"],["문","mun"],["집","jip"],["낮","nat"],["밖","bak"],["앞","ap"],["꽃","kkot"]]};
+QS.b=QS.c1;
+const QT={v1:"Mini quiz · Vocales simples",c1:"Mini quiz · Consonantes ㄱ–ㅈ",b:"Mini quiz · ¿Cómo se lee?",c2:"Mini quiz · Tensas y aspiradas",v2:"Mini quiz · Vocales compuestas",f:"Mini quiz · Finales (받침)"};
+function jExtras(t){let h="";
+  if(QS[t]){if(GT.qk!==t){GT.qk=t;GT.quiz=gQuiz(t);GT.ans={};GT.done=false}const q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
+    h+=`<div class="card span2"><div class="row"><h3>${QT[t]}</h3>${GT.done?`<span class="pill p-ok">${score}/${q.length}</span>`:""}</div>
+    <div class="muted" style="font-size:12.5px">Solo con lo que aprendiste en este paso y los anteriores.</div>
+    <div class="stack">${q.map((x,i)=>`<div><b class="ko" style="font-size:22px">${x.k}</b><div class="gopts">${x.opts.map(o=>{const pick=GT.ans[i]===o,cls=GT.done?(o===x.ans?"right":pick?"wrong":""):"";return `<button class="opt ${cls}" aria-pressed="${pick}" data-act="gAns" data-i="${i}" data-o="${o}" ${GT.done?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("")}</div>
+    ${GT.done?`<button class="btn sm alt" data-act="gRe">Otra vez</button>`:`<button class="btn sm" data-act="gCheck" ${Object.keys(GT.ans).length<q.length?"disabled":""}>Revisar</button>`}</div>`}
+  if(t==="f"||t==="g")h+=`<div class="card span2"><h3>Palabras para empezar</h3><div class="list">${HG_W.map(w=>`<button class="li wbtn" data-act="say" data-t="${w[0]}"><span class="ko"><b>${w[0]}</b></span><span class="muted">${w[1]}</span><span>${w[2]}</span></button>`).join("")}</div></div>`;
+  return h}
+function vJamo(){return vJamoCore()+jExtras(jtCur())}
+function vJamoCore(){const t=jtCur();
   if(t==="g")return vGyeop();
   if(t==="f")return `<div class="card span2">${jtBar()}
   <div class="muted">Al final de la sílaba (받침) solo hay <b>7 sonidos</b>. Las letras de cada caja suenan igual: toca y compara.</div>
@@ -1845,12 +1863,6 @@ function vGPrac(){
   const all=HG_V.concat(HG_C),c=all[GT.card%all.length],q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
   return `<h2>Práctica</h2><div class="muted">Muestra gratis · Hangul básico</div>
   ${vJamo()}
-  <div class="card">
-    <div class="row"><h3>Mini quiz · ¿Cómo se lee?</h3>${GT.done?`<span class="pill p-ok">${score}/5</span>`:""}</div>
-    <div class="stack">${q.map((x,i)=>`<div><b class="ko" style="font-size:22px">${x.k}</b><div class="gopts">${x.opts.map(o=>{const pick=GT.ans[i]===o,cls=GT.done?(o===x.ans?"right":pick?"wrong":""):"";return `<button class="opt ${cls}" aria-pressed="${pick}" data-act="gAns" data-i="${i}" data-o="${o}" ${GT.done?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("")}</div>
-    ${GT.done?`<button class="btn sm alt" data-act="gRe">Otra vez</button>`:`<button class="btn sm" data-act="gCheck" ${Object.keys(GT.ans).length<5?"disabled":""}>Revisar</button>`}
-  </div>
-  <div class="card span2"><h3>Palabras para empezar</h3><div class="list">${HG_W.map(w=>`<button class="li wbtn" data-act="say" data-t="${w[0]}"><span class="ko"><b>${w[0]}</b></span><span class="muted">${w[1]}</span><span>${w[2]}</span></button>`).join("")}</div></div>
   ${gUp("Inscrito/a practicas con las preguntas, tarjetas y quizzes de cada clase.")}`;
 }
 const GYEOP=[
@@ -2172,7 +2184,7 @@ document.addEventListener("click",e=>{
     case "gCard":GT.card=(GT.card+ +b.dataset.d+16)%16;GT.flip=false;if(GT.card===0)GT.card=16;break;
     case "gAns":GT.ans[b.dataset.i]=b.dataset.o;break;
     case "gCheck":GT.done=true;break;
-    case "gRe":GT.quiz=gQuiz();GT.ans={};GT.done=false;break;
+    case "gRe":GT.quiz=gQuiz(GT.qk);GT.ans={};GT.done=false;break;
     case "gEx":GT.showEx=!GT.showEx;break;
     case "rdSave":{const v={ko:($("#rdKo")||{}).value||"",es:($("#rdEs")||{}).value||""};try{localStorage.setItem("mc_reading",JSON.stringify(v))}catch(e){}toast("저장했어요");break}
     case "gRead":GT.read=true;setTimeout(render,50);return;
