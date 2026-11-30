@@ -1794,7 +1794,7 @@ const HJ_N=[["기역","giyeok"],["쌍기역","ssang-giyeok"],["니은","nieun"],
 const VGRP=[["Vocales básicas · 기본 모음",[0,4,8,13,18,20]],["1. ㅔ · ㅐ (suenan casi igual: e)",[5,1]],["2. Con y · ㅑ ㅕ ㅛ ㅠ ㅖ ㅒ",[2,6,12,17,7,3]],["3. Con w · ㅘ ㅝ ㅢ ㅚ ㅟ ㅙ ㅞ",[9,14,19,11,16,10,15]]];
 const FIN7=[["ㄱ","k","ㄱ ㅋ ㄲ","책","libro",["ㄳ","ㄺ"]],["ㄴ","n","ㄴ","산","montaña",["ㄵ","ㄶ"]],["ㄷ","t","ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ","옷","ropa",[]],["ㄹ","l","ㄹ","물","agua",["ㄼ","ㄽ","ㄾ","ㅀ"]],["ㅁ","m","ㅁ","밤","noche",["ㄻ"]],["ㅂ","p","ㅂ ㅍ","밥","arroz",["ㄿ","ㅄ"]],["ㅇ","ng","ㅇ","방","cuarto",[]]].map(g=>[g[0],g[1],g[2].split(" "),g[3],g[4],g[5]]);
 const LAY={v:{n:"Consonante + vocal vertical",ex:"가",m:[0,4,20],f:false},h:{n:"Consonante + vocal horizontal",ex:"고",m:[8,13,18],f:false},vf:{n:"Vertical + final (받침)",ex:"각",m:[0,4,20],f:true},hf:{n:"Horizontal + final (받침)",ex:"곡",m:[8,13,18],f:true}};
-const JT=[["v1","① 모음 · Vocales simples"],["c1","② 자음 ㄱ–ㅈ · Consonantes"],["b","③ 합치기 · Arma sílabas"],["c2","④ 된소리 · Tensas y aspiradas"],["v2","⑤ 이중모음 · Vocales compuestas"],["f","⑥ 받침 · Finales (7 sonidos)"],["g","⑦ 겹받침 · Finales dobles (11)"]];
+const JT=[["v1","① 모음 · Vocales simples"],["b","② 합치기 · Arma sílabas"],["c1","③ 자음 ㄱ–ㅈ · Consonantes"],["c2","④ 된소리 · Tensas y aspiradas"],["v2","⑤ 이중모음 · Vocales compuestas"],["f","⑥ 받침 · Finales (7 sonidos)"],["g","⑦ 겹받침 · Finales dobles (11)"]];
 const jtCur=()=>JT.some(x=>x[0]===GT.jt)?GT.jt:"v1";
 const jtBar=()=>{const t=jtCur(),i=JT.findIndex(x=>x[0]===t),pv=JT[i-1],nx=JT[i+1],[ko,es]=JT[i][1].replace(/^[①-⑦]\s*/,"").split(" · ");
   const arr=(s,lab,d,dis,alt)=>`<button class="btn${alt?" alt":""}" data-act="gJt" data-v="${s}" ${dis?"disabled":""} aria-label="${lab}" style="flex:0 0 auto;width:48px;height:48px;padding:0;border-radius:50%;font-size:26px;line-height:1;display:grid;place-items:center">${d}</button>`;
@@ -1836,7 +1836,7 @@ const QS={
  c2:[["까","kka"],["따","tta"],["빠","ppa"],["싸","ssa"],["짜","jja"],["차","cha"],["카","ka"],["타","ta"],["파","pa"],["하","ha"],["코","ko"],["토","to"],["쿠","ku"],["추","chu"],["뽀","ppo"],["씨","ssi"]],
  v2:[["개","gae"],["네","ne"],["새","sae"],["야","ya"],["여","yeo"],["요","yo"],["유","yu"],["예","ye"],["얘","yae"],["와","wa"],["워","wo"],["의","ui"],["외","oe"],["위","wi"],["왜","wae"],["웨","we"],["과","gwa"],["뭐","mwo"],["쥐","jwi"],["돼","dwae"]],
  f:[["밥","bap"],["산","san"],["물","mul"],["밤","bam"],["방","bang"],["옷","ot"],["책","chaek"],["국","guk"],["문","mun"],["집","jip"],["낮","nat"],["밖","bak"],["앞","ap"],["꽃","kkot"]]};
-QS.b=QS.c1;
+
 const QT={v1:"Mini quiz · Vocales simples",c1:"Mini quiz · Consonantes ㄱ–ㅈ",b:"Mini quiz · ¿Cómo se lee?",c2:"Mini quiz · Tensas y aspiradas",v2:"Mini quiz · Vocales compuestas",f:"Mini quiz · Finales (받침)"};
 function jExtras(t){let h="";
   if(QS[t]){if(GT.qk!==t){GT.qk=t;GT.quiz=gQuiz(t);GT.ans={};GT.done=false}const q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
