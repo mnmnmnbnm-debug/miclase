@@ -181,6 +181,7 @@ label{font-size:12.5px;font-weight:600;color:var(--ink2);display:grid;gap:4px}
   .flash .w{font-size:56px}
   .q .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 }
+@container app (min-width: 700px){.screen > .card.full{grid-column:1 / -1}}
 .demo-grp{align-items:center}.demo-grp button{padding:5px 11px;font-size:12px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2)}
 .legend span{display:inline-flex;align-items:center;gap:4px}
@@ -914,7 +915,7 @@ function vSug(){if(!(S.role==="vivo"||S.role==="oyente"))return "";const t=(type
   <textarea id="sugTxt" maxlength="1500" placeholder="Escribe aquí tu sugerencia o lo que te gustaría…">${esc(sg.txt)}</textarea>
   <div class="sugfoot"><span class="muted" style="font-size:12.5px">Solo lo lee el profesor.</span><button class="btn" data-act="sugSend" ${sg.busy?"disabled":""}>${sg.busy?"Enviando…":"Enviar sugerencia"}</button></div></div>`}
 function hoyHangul(){const g=GRP.find(x=>x.id===ANA.gid);if(!g||!g.hangul)return "";const D=grpDates(g);if(D.length&&TODAY>D[0])return "";
-  return `<div class="card soft span2"><div class="stack"><b>✏️ Antes de tu primera clase: conoce el Hangul</b><span class="muted">El Hangul es el alfabeto coreano. Toca cada letra para escuchar cómo suena y arma tus primeras sílabas. ¡Con 10 minutos al día vas a llegar con ventaja a la clase!</span></div></div>${vJamo()}`}
+  return `<div class="card soft span2 full"><div class="stack"><b>✏️ Antes de tu primera clase: conoce el Hangul</b><span class="muted">El Hangul es el alfabeto coreano. Toca cada letra para escuchar cómo suena y arma tus primeras sílabas. ¡Con 10 minutos al día vas a llegar con ventaja a la clase!</span></div></div>${vJamo()}`}
 function vHoy(){
   const a=S.attendance;
   return `
@@ -1801,7 +1802,7 @@ const jtBar=()=>{const t=jtCur(),i=JT.findIndex(x=>x[0]===t),pv=JT[i-1],nx=JT[i+
 /* Videos de cada paso: se leen de hangul_videos.json (mismo sitio). Acepta YouTube, Google Drive o .mp4. Vacío = "próximamente". */
 let JVID={};
 function jvHtml(t){const e=JVID[t],u=String((e&&e.url)||e||"").trim(),ti=(e&&e.title)||"";
-  const box=h=>`<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000">${h}</div>${ti?`<div class="muted" style="font-size:12.5px">${esc(ti)}</div>`:""}`;
+  const box=h=>`<div style="position:relative;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000">${h}</div>${ti?`<div class="muted" style="font-size:12.5px">${esc(ti)}</div>`:""}`;
   const fr=s=>box(`<iframe src="${s}" title="Video del paso" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`);
   if(!u)return `<div class="card soft" style="text-align:center;padding:14px"><b>🎬 Video de este paso</b><div class="muted" style="font-size:12.5px">Muy pronto vas a ver aquí la explicación en video.</div></div>`;
   let m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);if(m)return fr(`https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`);
@@ -1825,24 +1826,24 @@ QS.b=QS.c1;
 const QT={v1:"Mini quiz · Vocales simples",c1:"Mini quiz · Consonantes ㄱ–ㅈ",b:"Mini quiz · ¿Cómo se lee?",c2:"Mini quiz · Tensas y aspiradas",v2:"Mini quiz · Vocales compuestas",f:"Mini quiz · Finales (받침)"};
 function jExtras(t){let h="";
   if(QS[t]){if(GT.qk!==t){GT.qk=t;GT.quiz=gQuiz(t);GT.ans={};GT.done=false}const q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
-    h+=`<div class="card span2"><div class="row"><h3>${QT[t]}</h3>${GT.done?`<span class="pill p-ok">${score}/${q.length}</span>`:""}</div>
+    h+=`<div class="card span2 full"><div class="row"><h3>${QT[t]}</h3>${GT.done?`<span class="pill p-ok">${score}/${q.length}</span>`:""}</div>
     <div class="muted" style="font-size:12.5px">Solo con lo que aprendiste en este paso y los anteriores.</div>
     <div class="stack">${q.map((x,i)=>`<div><b class="ko" style="font-size:22px">${x.k}</b><div class="gopts">${x.opts.map(o=>{const pick=GT.ans[i]===o,cls=GT.done?(o===x.ans?"right":pick?"wrong":""):"";return `<button class="opt ${cls}" aria-pressed="${pick}" data-act="gAns" data-i="${i}" data-o="${o}" ${GT.done?"disabled":""}>${o}</button>`}).join("")}</div></div>`).join("")}</div>
     ${GT.done?`<button class="btn sm alt" data-act="gRe">Otra vez</button>`:`<button class="btn sm" data-act="gCheck" ${Object.keys(GT.ans).length<q.length?"disabled":""}>Revisar</button>`}</div>`}
-  if(t==="f"||t==="g")h+=`<div class="card span2"><h3>Palabras para empezar</h3><div class="list">${HG_W.map(w=>`<button class="li wbtn" data-act="say" data-t="${w[0]}"><span class="ko"><b>${w[0]}</b></span><span class="muted">${w[1]}</span><span>${w[2]}</span></button>`).join("")}</div></div>`;
+  if(t==="f"||t==="g")h+=`<div class="card span2 full"><h3>Palabras para empezar</h3><div class="list">${HG_W.map(w=>`<button class="li wbtn" data-act="say" data-t="${w[0]}"><span class="ko"><b>${w[0]}</b></span><span class="muted">${w[1]}</span><span>${w[2]}</span></button>`).join("")}</div></div>`;
   return h}
 function vJamo(){return vJamoCore()+jExtras(jtCur())}
 function vJamoCore(){const t=jtCur();
   if(t==="g")return vGyeop();
-  if(t==="f")return `<div class="card span2">${jtBar()}
+  if(t==="f")return `<div class="card span2 full">${jtBar()}
   <div class="muted">Al final de la sílaba (받침) solo hay <b>7 sonidos</b>. Las letras de cada caja suenan igual: toca y compara.</div>
   <div class="fgrid">${FIN7.map(g=>`<div class="fset"><div class="fhead"><b class="ko">[${g[0]}]</b><span>${g[1]}</span><button class="fex ko" data-act="gJsay" data-t="${g[3]}">${g[3]} <small>${g[4]}</small></button></div>
     <div class="fchips">${g[2].map(x=>`<button class="fc ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>
     ${g[5].length?`<div class="fcl"><span class="hjlab">Dobles (겹받침):</span> ${g[5].map(x=>`<button class="fc sm ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>`:""}</div>`).join("")}</div>
   <div class="muted" style="font-size:12.5px">Ejemplo: 악, 앜, 앆 se escriben diferente pero las tres suenan [악]. Si después viene una vocal, el sonido original regresa (책이 → [채기]).</div></div>`;
-  if(t==="b")return `<div class="card span2">${jtBar()}<div class="muted">Junta una consonante y una vocal para formar una sílaba: ㄱ + ㅏ = 가, ㄴ + ㅗ = 노.</div></div>${vBuild()}`;
+  if(t==="b")return `<div class="card span2 full">${jtBar()}<div class="muted">Junta una consonante y una vocal para formar una sílaba: ㄱ + ㅏ = 가, ㄴ + ㅗ = 노.</div></div>${vBuild()}`;
   const kind=t[0],G=t==="v1"?VGRP.slice(0,1):t==="v2"?VGRP.slice(1):t==="c1"?CG1:CG2;
-  return `<div class="card span2">${jtBar()}
+  return `<div class="card span2 full">${jtBar()}
   <div class="muted">Arriba: el sonido de la letra. Abajo: su nombre. Toca cada uno para escucharlo.</div>
   ${G.map(g=>`<div class="hjlab">${g[0].replace(/^\d+\.\s*/,"")}</div><div class="jgrid">${g[1].map(j=>jCard(kind,j)).join("")}</div>`).join("")}
   <div class="muted" style="font-size:12.5px">${JNOTE[t]}</div></div>`}
@@ -1850,7 +1851,7 @@ function vBuild(){const L=LAY[GT.lay||"v"],h=hjInfo(),{i,m,f}=GT.syl,I=HJ_I[i][0
   const box=k=>`<div class="lay lay-${k}">${k==="v"||k==="vf"?`<i class="c">C</i><i class="m">V</i>`:`<i class="c">C</i><i class="m">V</i>`}${k.endsWith("f")?`<i class="f">F</i>`:""}</div>`;
   const big=`<div class="lay big lay-${GT.lay||"v"}"><i class="c ko">${I}</i><i class="m ko">${M}</i>${L.f?`<i class="f ko">${F||"?"}</i>`:""}</div>`;
   const chips=(k,idx,arr,lab)=>`<div class="hjrow"><div class="hjlab">${lab}</div><div class="hjchips">${idx.map(j=>`<button class="hjc ko" data-act="gSyl" data-k="${k}" data-v="${j}" aria-pressed="${GT.syl[k]===j}">${arr[j]}</button>`).join("")}</div></div>`;
-  return `<div class="card span2"><div class="row"><h3>Arma una sílaba</h3><span class="muted">1. posición → 2. consonante → 3. vocal → 4. final</span></div>
+  return `<div class="card span2 full"><div class="row"><h3>Arma una sílaba</h3><span class="muted">1. posición → 2. consonante → 3. vocal → 4. final</span></div>
   <div class="hjlab">1. Elige la posición</div>
   <div class="layrow">${Object.keys(LAY).map(k=>`<button class="laybtn" data-act="gLay" data-v="${k}" aria-pressed="${(GT.lay||"v")===k}">${box(k)}<span>${LAY[k].n}</span><b class="ko">${LAY[k].ex}</b></button>`).join("")}</div>
   <div class="buildgrid"><div class="stack">
@@ -1879,7 +1880,7 @@ const GYEOP=[
  ["ㅄ","ㅂ","izq",[["값","갑","precio"],["없다","업따","no haber"]],[["값이","갑씨"],["없어요","업써요"]]]];
 const GQ=[["값","갑",["갑","갓","값"]],["닭","닥",["달","닥","답"]],["많아요","마나요",["만아요","마나요","만하요"]],["읽어요","일거요",["이거요","일거요","익어요"]],["앉아요","안자요",["안자요","아나요","앚아요"]]];
 function vGyeop(){const q=GT.gq||{};
-  return `<div class="card span2">${jtBar()}
+  return `<div class="card span2 full">${jtBar()}
   <div class="muted">Un 겹받침 son <b>dos consonantes</b> al final de la sílaba. <b>Antes de consonante</b> (o al final) solo se lee <b>una</b>. <b>Antes de vocal</b> se leen las dos: la segunda pasa a la siguiente sílaba.</div>
   <div class="note">Regla fácil: casi siempre se lee la de la <b>izquierda</b>. Se lee la de la <b>derecha</b> solo con <b class="ko">ㄺ ㄻ ㄿ</b>.</div>
   <div class="ggrid">${GYEOP.map(g=>`<div class="gset"><div class="gtop"><b class="ko">${g[0]}</b><span class="ko">→ [${g[1]}]</span><span class="gside">${g[2]==="izq"?"izquierda":"derecha"}</span></div>
@@ -2357,7 +2358,7 @@ function start(){
   if(cached){ME=cached.me;fresh.catch(e=>{if(/login|token/i.test(e.message)){try{localStorage.removeItem("mc_data")}catch(_){}loginBox("Tu sesión terminó. Entra otra vez.")}})}
   (cached?Promise.resolve(cached.d):fresh).then(d=>{if(!d)return;
     const m=ME||{};
-    if(m.role==="teacher"){window.__HWE=d.hwEdits||{};window.__QA=d.preguntas||{};window.__PW=d.palabras||{};Object.values(d.all||{}).forEach(loadGroup);try{applyTeacher(d)}catch(e){console.error(e)}S.role="prof";S.profTab="panel";
+    if(m.role==="teacher"){try{(d.avisosAll||[]).forEach(a=>{if(a&&a.text&&!S.avisos.some(v=>v.t===a.text))S.avisos.unshift({t:a.text,to:a.to,at:a.at})})}catch(e){}window.__HWE=d.hwEdits||{};window.__QA=d.preguntas||{};window.__PW=d.palabras||{};Object.values(d.all||{}).forEach(loadGroup);try{applyTeacher(d)}catch(e){console.error(e)}S.role="prof";S.profTab="panel";
       const first=GRP.find(g=>g.st&&g.st.length)||GRP[0];S.who={g:first.id,n:first.st[0]||""};applyWho();
       if(/[?&]as=student/.test(location.search)){S.admin=true;S.role="vivo";S.account.plan="vivo";S.tab="hoy";S.inClass=false;applyWho()}
       navRestore();api("hwList").then(L=>{HWLIST=L||[];render()});render();return}
@@ -2392,7 +2393,7 @@ render=function(){
   const mail=tokMail(),who=$("#who");
   if(who){
     if(S.role==="guest")who.innerHTML=`${esc(mail)}<br><span class="pill gpill" style="margin-top:3px">Invitado</span>`;
-    who.insertAdjacentHTML("beforeend",`<br><button class="btn sm alt whoout" data-act="logout">Cerrar</button>`);
+    who.insertAdjacentHTML("beforeend",`<br><button class="btn sm alt whoout" data-act="logout" style="white-space:nowrap;min-width:max-content">Cerrar</button>`);
   }
   const sc=$("#screen");
   if(S.role==="guest"&&sc&&!sc.querySelector(".acctbar")){
