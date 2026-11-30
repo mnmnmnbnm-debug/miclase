@@ -458,6 +458,7 @@ i.pill{font-style:normal}
 .a1u{justify-content:flex-start}.a1u .un{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--surface2);font-weight:800}.a1u>div{flex:1}.a1u svg{width:16px;height:16px;opacity:.6}
 @container app (max-width:699px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.trio.thead span{text-align:center;font-size:12px;font-weight:700;color:var(--ink2)}.jempty{background:transparent;border-style:dashed;opacity:.5;min-height:60px}
 .jl{display:grid;gap:1px;place-items:center;padding:8px 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer}.jl b{font-size:26px}.jl em{font-style:normal;font-weight:800;font-size:14px;color:var(--accent)}.jl small{font-size:12px;color:var(--ink2)}.jl span{font-size:12px;color:var(--ink2);opacity:.8}
 .layrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .laybtn{display:grid;gap:4px;justify-items:center;padding:10px 6px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:12px;text-align:center}
@@ -1783,7 +1784,7 @@ function vGClases(){
 const HJ_N=[["기역","giyeok"],["쌍기역","ssang-giyeok"],["니은","nieun"],["디귿","digeut"],["쌍디귿","ssang-digeut"],["리을","rieul"],["미음","mieum"],["비읍","bieup"],["쌍비읍","ssang-bieup"],["시옷","siot"],["쌍시옷","ssang-siot"],["이응","ieung"],["지읒","jieut"],["쌍지읒","ssang-jieut"],["치읓","chieut"],["키읔","kieuk"],["티읕","tieut"],["피읖","pieup"],["히읗","hieut"]];
 const VGRP=[["Vocales básicas · 기본 모음",[0,4,8,13,18,20]],["1. ㅔ · ㅐ (suenan casi igual: e)",[5,1]],["2. Con y · ㅑ ㅕ ㅛ ㅠ ㅖ ㅒ",[2,6,12,17,7,3]],["3. Con w · ㅘ ㅝ ㅢ ㅚ ㅟ ㅙ ㅞ",[9,14,19,11,16,10,15]]];
 const FIN7=[["ㄱ","k","ㄱ ㅋ ㄲ","책","libro",["ㄳ","ㄺ"]],["ㄴ","n","ㄴ","산","montaña",["ㄵ","ㄶ"]],["ㄷ","t","ㄷ ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ","옷","ropa",[]],["ㄹ","l","ㄹ","물","agua",["ㄼ","ㄽ","ㄾ","ㅀ"]],["ㅁ","m","ㅁ","밤","noche",["ㄻ"]],["ㅂ","p","ㅂ ㅍ","밥","arroz",["ㄿ","ㅄ"]],["ㅇ","ng","ㅇ","방","cuarto",[]]].map(g=>[g[0],g[1],g[2].split(" "),g[3],g[4],g[5]]);
-const LAY={v:{n:"Consonante + vocal vertical",ex:"가",m:[0,4,20,1,5,2,6,3,7],f:false},h:{n:"Consonante + vocal horizontal",ex:"고",m:[8,13,18,12,17],f:false},vf:{n:"Vertical + final (받침)",ex:"각",m:[0,4,20,1,5,2,6,3,7],f:true},hf:{n:"Horizontal + final (받침)",ex:"곡",m:[8,13,18,12,17],f:true}};
+const LAY={v:{n:"Consonante + vocal vertical",ex:"가",m:[0,4,20],f:false},h:{n:"Consonante + vocal horizontal",ex:"고",m:[8,13,18],f:false},vf:{n:"Vertical + final (받침)",ex:"각",m:[0,4,20],f:true},hf:{n:"Horizontal + final (받침)",ex:"곡",m:[8,13,18],f:true}};
 const JT=[["v1","① 모음 · Vocales simples"],["c1","② 자음 ㄱ–ㅈ · Consonantes"],["b","③ 합치기 · Arma sílabas"],["c2","④ 된소리 · Tensas y aspiradas"],["v2","⑤ 이중모음 · Vocales compuestas"],["f","⑥ 받침 · Finales (7 sonidos)"],["g","⑦ 겹받침 · Finales dobles (11)"]];
 const jtCur=()=>JT.some(x=>x[0]===GT.jt)?GT.jt:"v1";
 const jtBar=()=>{const t=jtCur(),i=JT.findIndex(x=>x[0]===t),pv=JT[i-1],nx=JT[i+1],[ko,es]=JT[i][1].replace(/^[①-⑦]\s*/,"").split(" · ");
@@ -1813,6 +1814,7 @@ function jvHtml(t){const e=JVID[t],u=String((e&&e.url)||e||"").trim(),ti=(e&&e.t
 try{fetch("hangul_videos.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).then(j=>{JVID=j||{};document.querySelectorAll(".jvid[data-jv]").forEach(el=>{el.innerHTML=jvHtml(el.dataset.jv)})}).catch(()=>{})}catch(e){}
 const CG1=[["Consonantes básicas · 기본 자음 (ㄱ–ㅈ)",[0,2,3,5,6,7,9,11,12]]];
 const CG2=[["Aspiradas · 거센소리 (con más aire)",[14,15,16,17,18]],["Tensas · 된소리 (쌍자음)",[1,4,8,10,13]]];
+const CTRIO=[[0,15,1],[3,16,4],[7,17,8],[12,14,13],[9,null,10],[18,null,null]];
 const JNOTE={v1:"Las vocales se nombran con su propio sonido: 아, 어, 오… La ㅇ de adelante no suena.",c1:"Cada consonante tiene nombre (기역, 니은…). Arriba la escuchas con ㅏ: 가, 나, 다…",c2:"ㅊ ㅋ ㅌ ㅍ ㅎ llevan más aire. ㄲ ㄸ ㅃ ㅆ ㅉ son tensas y se llaman 쌍 (doble).",v2:"Las vocales compuestas juntan dos sonidos: ㅣ+ㅏ → ㅑ (ya), ㅗ+ㅏ → ㅘ (wa)."};
 function jCard(kind,j){const c=kind==="c",x=c?HJ_I[j]:HJ_M[j],nm=c?HJ_N[j]:[hjSyl(11,j,0),HJ_M[j][1]],snd=c?hjSyl(j,0,0):hjSyl(11,j,0);
   return `<div class="jset"><button class="jl jtop" data-act="gJsay" data-t="${snd}" aria-label="Sonido de ${x[0]}"><b class="ko">${x[0]}</b><span>${c?(x[1]||"muda / ng"):x[1]}</span></button><button class="jl jbot" data-act="gJsay" data-t="${nm[0]}" aria-label="Nombre ${nm[0]}"><em class="ko">${nm[0]}</em><small>${nm[1]}</small></button></div>`}
@@ -1841,26 +1843,34 @@ function vJamoCore(){const t=jtCur();
   <div class="fgrid">${FIN7.map(g=>`<div class="fset"><div class="fhead"><b class="ko">[${g[0]}]</b><span>${g[1]}</span><button class="fex ko" data-act="gJsay" data-t="${g[3]}">${g[3]} <small>${g[4]}</small></button></div>
     <div class="fchips">${g[2].map(x=>`<button class="fc ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>
     ${g[5].length?`<div class="fcl"><span class="hjlab">Dobles (겹받침):</span> ${g[5].map(x=>`<button class="fc sm ko" data-act="gJsay" data-t="${hjSyl(11,0,HJ_F.indexOf(x))}"><b>${x}</b><span>${hjSyl(11,0,HJ_F.indexOf(x))}</span></button>`).join("")}</div>`:""}</div>`).join("")}</div>
-  <div class="muted" style="font-size:12.5px">Ejemplo: 악, 앜, 앆 se escriben diferente pero las tres suenan [악]. Si después viene una vocal, el sonido original regresa (책이 → [채기]).</div></div>`;
+  <div class="muted" style="font-size:12.5px">Ejemplo: 악, 앜, 앆 se escriben diferente pero las tres suenan [악]. Si después viene una vocal, el sonido original regresa (책이 → [채기]).</div></div>`+vBuild(true);
   if(t==="b")return `<div class="card span2 full">${jtBar()}<div class="muted">Junta una consonante y una vocal para formar una sílaba: ㄱ + ㅏ = 가, ㄴ + ㅗ = 노.</div></div>${vBuild()}`;
+  if(t==="c2")return `<div class="card span2 full">${jtBar()}
+  <div class="muted">Compara cada familia: <b>básica</b> → <b>con aire</b> (거센소리) → <b>tensa</b> (된소리). Arriba el sonido, abajo el nombre.</div>
+  <div class="trio thead"><span>Básica</span><span>Con aire</span><span>Tensa</span></div>
+  ${CTRIO.map(r=>`<div class="hjlab ko">${r.filter(j=>j!==null).map(j=>HJ_I[j][0]).join(" · ")}</div><div class="trio">${r.map(j=>j===null?`<div class="jset jempty"></div>`:jCard("c",j)).join("")}</div>`).join("")}
+  <div class="muted" style="font-size:12.5px">ㅅ no tiene versión con aire, y ㅎ no tiene pareja. ㄲ ㄸ ㅃ ㅆ ㅉ se llaman 쌍 (doble): 쌍기역, 쌍디귿…</div></div>`;
   const kind=t[0],G=t==="v1"?VGRP.slice(0,1):t==="v2"?VGRP.slice(1):t==="c1"?CG1:CG2;
   return `<div class="card span2 full">${jtBar()}
   <div class="muted">Arriba: el sonido de la letra. Abajo: su nombre. Toca cada uno para escucharlo.</div>
   ${G.map(g=>`<div class="hjlab">${g[0].replace(/^\d+\.\s*/,"")}</div><div class="jgrid">${g[1].map(j=>jCard(kind,j)).join("")}</div>`).join("")}
   <div class="muted" style="font-size:12.5px">${JNOTE[t]}</div></div>`}
-function vBuild(){const L=LAY[GT.lay||"v"],h=hjInfo(),{i,m,f}=GT.syl,I=HJ_I[i][0],M=HJ_M[m][0],F=HJ_F[f];
-  const box=k=>`<div class="lay lay-${k}">${k==="v"||k==="vf"?`<i class="c">C</i><i class="m">V</i>`:`<i class="c">C</i><i class="m">V</i>`}${k.endsWith("f")?`<i class="f">F</i>`:""}</div>`;
-  const big=`<div class="lay big lay-${GT.lay||"v"}"><i class="c ko">${I}</i><i class="m ko">${M}</i>${L.f?`<i class="f ko">${F||"?"}</i>`:""}</div>`;
+function vBuild(fin){fin=!!fin;const keys=fin?["vf","hf"]:["v","h"],BV=[0,4,8,13,18,20];if(!BV.includes(GT.syl.m))GT.syl.m=0;
+  const isH=[8,13,18].includes(GT.syl.m),lk=fin?(isH?"hf":"vf"):(isH?"h":"v"),L=LAY[lk];
+  const f0=GT.syl.f;GT.syl.f=fin?(f0||1):0;const h=hjInfo(),{i,m,f}=GT.syl;if(!fin)GT.syl.f=f0;
+  const I=HJ_I[i][0],M=HJ_M[m][0],F=HJ_F[f];
+  const box=k=>`<div class="lay lay-${k}"><i class="c">C</i><i class="m">V</i>${k.endsWith("f")?`<i class="f">F</i>`:""}</div>`;
+  const big=`<div class="lay big lay-${lk}"><i class="c ko">${I}</i><i class="m ko">${M}</i>${L.f?`<i class="f ko">${F||"?"}</i>`:""}</div>`;
   const chips=(k,idx,arr,lab)=>`<div class="hjrow"><div class="hjlab">${lab}</div><div class="hjchips">${idx.map(j=>`<button class="hjc ko" data-act="gSyl" data-k="${k}" data-v="${j}" aria-pressed="${GT.syl[k]===j}">${arr[j]}</button>`).join("")}</div></div>`;
-  return `<div class="card span2 full"><div class="row"><h3>Arma una sílaba</h3><span class="muted">1. posición → 2. consonante → 3. vocal → 4. final</span></div>
-  <div class="hjlab">1. Elige la posición</div>
-  <div class="layrow">${Object.keys(LAY).map(k=>`<button class="laybtn" data-act="gLay" data-v="${k}" aria-pressed="${(GT.lay||"v")===k}">${box(k)}<span>${LAY[k].n}</span><b class="ko">${LAY[k].ex}</b></button>`).join("")}</div>
+  return `<div class="card span2 full"><div class="row"><h3>${fin?"Arma una sílaba con 받침":"Arma una sílaba"}</h3><span class="muted">${fin?"Elige consonante, vocal y final":"Elige consonante y vocal"}</span></div>
+  <div class="hjlab">1. Posición · cambia sola según la vocal</div>
+  <div class="layrow">${keys.map(k=>`<button class="laybtn" data-act="gLay" data-v="${k}" aria-pressed="${lk===k}">${box(k)}<span>${LAY[k].n}</span><b class="ko">${LAY[k].ex}</b></button>`).join("")}</div>
   <div class="buildgrid"><div class="stack">
     ${chips("i",HJ_I.map((x,j)=>j),HJ_I.map(x=>x[0]),"2. Consonante · 초성")}
-    ${chips("m",L.m,HJ_M.map(x=>x[0]),"3. Vocal · 중성")}
-    ${L.f?chips("f",HJ_F.map((x,j)=>j).slice(1),HJ_F,"4. Final · 받침"):`<div class="muted" style="font-size:12.5px">Sin final. Elige una posición con 받침 para agregar una consonante final.</div>`}
+    ${chips("m",BV,HJ_M.map(x=>x[0]),"3. Vocal · 중성")}
+    ${fin?chips("f",HJ_F.map((x,j)=>j).slice(1),HJ_F,"4. Final · 받침"):`<div class="muted" style="font-size:12.5px">La consonante final (받침) la vas a ver en el paso 6.</div>`}
   </div>
-  <div class="hjout2">${big}<div class="hjeq ko">${I} + ${M}${L.f&&F?" + "+F:""} = <b>${h.ch}</b></div><div class="hjpr ko">${h.diff?`Se pronuncia [${h.pr}]`:""}</div><div class="hjrom">${h.rom}</div><div class="muted" style="font-size:12.5px">${h.notes.join(" ")}</div><button class="btn sm" data-act="say" data-t="${h.ch}">🔊 Escuchar</button></div></div></div>`}
+  <div class="hjout2">${big}<div class="hjeq ko">${I} + ${M}${fin&&F?" + "+F:""} = <b>${h.ch}</b></div><div class="hjpr ko">${h.diff?`Se pronuncia [${h.pr}]`:""}</div><div class="hjrom">${h.rom}</div><div class="muted" style="font-size:12.5px">${h.notes.join(" ")}</div><button class="btn sm" data-act="say" data-t="${h.ch}">🔊 Escuchar</button></div></div></div>`}
 function vGPrac(){
   const all=HG_V.concat(HG_C),c=all[GT.card%all.length],q=GT.quiz,score=q.filter((x,i)=>GT.ans[i]===x.ans).length;
   return `<h2>Práctica</h2><div class="muted">Muestra gratis · Hangul básico</div>
@@ -2050,7 +2060,7 @@ document.addEventListener("change",e=>{if(e.target&&e.target.id==="accG"){S.accG
 function render(){try{document.body.dataset.r=(S.role==="vivo"||S.role==="oyente")?"stu":S.role}catch(e){}
   document.querySelectorAll(".roles button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.role===S.role));
   const prof=S.role==="prof";
-  $("#who").innerHTML=prof?`Prof. Héctor<br>관리 화면 <button class="btn sm alt" style="margin-top:4px" data-act="viewAs" data-w="${(()=>{const g=GRP.find(x=>x.st&&x.st.length)||GRP[0];return g.id+"|"+esc((g.st||[])[0]||"")})()}">👀 학생 화면 보기</button>`:S.role==="guest"?(S.gs==="anon"?`<button class="btn sm" data-act="gLogin">Entrar con Google</button>`:S.gs==="ex"?`Ana (ejemplo)<br><span class="pill gpill" style="margin-top:3px">Plan no activo</span>`:`invitado@gmail.com (ejemplo)<br><span class="pill gpill" style="margin-top:3px">Modo invitado</span>`):`<span class="pill planpill ${S.role}" style="margin-top:3px;white-space:nowrap">${S.role==="vivo"?"En vivo":"Oyente"}</span>`;
+  $("#who").innerHTML=prof?`Prof. Héctor<br>관리 화면 <button class="btn sm alt" style="margin-top:4px" data-act="viewAs" data-w="${(()=>{const g=GRP.find(x=>x.st&&x.st.length)||GRP[0];return g.id+"|"+esc((g.st||[])[0]||"")})()}">👀 학생 화면 보기</button>`:S.role==="guest"?(S.gs==="anon"?`<button class="btn sm" data-act="gLogin">Entrar con Google</button>`:S.gs==="ex"?`Ana (ejemplo)<br><span class="pill gpill" style="margin-top:3px">Plan no activo</span>`:`invitado@gmail.com (ejemplo)<br><span class="pill gpill" style="margin-top:3px">Modo invitado</span>`):`<span class="pill planpill ${S.role}" style="margin-top:3px;white-space:nowrap">Tu plan: ${S.role==="vivo"?"En vivo":"Oyente"}</span>`;
   const tabs=prof?PROF_TABS:S.role==="guest"?GUEST_TABS:STU_TABS;
   const cur=prof?S.profTab:S.tab;
   $("#tabs").style.setProperty("--n",tabs.length);
@@ -2202,7 +2212,7 @@ document.addEventListener("click",e=>{
       DICT.start({language:"ko"}).catch(err=>{const c=err&&err.code;if(c==="not_granted"||c==="unavailable"){DICT=null;DY.msg="El micrófono no está disponible aquí. Escucha y lee en voz alta, luego marca la línea."}else if(c==="rate_limited")DY.msg="Espera un momento y vuelve a intentar.";else if(c&&c!=="stopped"&&c!=="dismissed")DY.msg="No se pudo usar el micrófono. Intenta otra vez.";render()});break}
     case "dyStop":if(DICT)DICT.stop().catch(()=>{});return;
     case "gJsay":say(b.dataset.t);GT.card=1;return;
-    case "gLay":{const k=b.dataset.v,L=LAY[k];GT.lay=k;if(!L.m.includes(GT.syl.m))GT.syl.m=L.m[0];GT.syl.f=L.f?(GT.syl.f||1):0;break}
+    case "gLay":{const k=b.dataset.v,L=LAY[k];if(L.f)GT.syl.f=GT.syl.f||1;if(!L.m.includes(GT.syl.m))GT.syl.m=L.m[0];break}
     case "gEnroll":if(S.gs==="anon"){toast("Primero entra con tu cuenta de Google");break}S.enroll.plan=b.dataset.p;S.enroll.step=1;break;
     case "goEnroll":if(S.role==="guest"){S.tab="planes";S.enroll.step=1;S.inClass=false;break}{const rc=recFor(S.who.g);if(rc)S.enroll.group=rc.best.id}S.tab="cuenta";S.enroll.step=1;S.inClass=false;break;
     case "pickGroup":S.enroll.group=b.dataset.g;break;
