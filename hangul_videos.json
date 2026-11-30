@@ -4,7 +4,11 @@
     "ratio": "9/16",
     "drive": "https://drive.google.com/file/d/1CwAysFeABl8KTDOv_h1i1mxxjc1cVOpI/view"
   },
-  "c1": "",
+  "c1": {
+    "url": "videos/03_jaeum.mp4",
+    "ratio": "9/16",
+    "drive": "https://drive.google.com/file/d/1o612o-TLzmAZ569Sdz8ihoOTCOl3B4_Z/view"
+  },
   "b": {
     "url": "videos/02_hapchigi.mp4",
     "ratio": "9/16",
