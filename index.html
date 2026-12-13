@@ -611,6 +611,41 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .devov{justify-content:safe center}
 .devpick .dpzoom{grid-template-columns:repeat(3,1fr)!important}
 .devpick .dpzoom button{font-size:12px}
+
+/* ===== 2026-12-12 기기별 최적화 (휴대폰 · 태블릿 · PC) ===== */
+/* 휴대폰: 앱처럼 화면 꽉 차게, 위 머리줄 고정·작게, 아래 메뉴 아이콘 줄 맞춤 */
+@media (max-width:699px){
+ body{padding:0!important;margin:0!important}
+ .wrap{gap:0;max-width:none}
+ .shell{max-width:none!important}
+ .app{border:0;border-radius:0;min-height:100vh;min-height:100dvh}
+ .bar{position:sticky;top:0;z-index:31;background:var(--surface);padding:calc(8px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px))}
+ .mark{width:36px;height:36px;border-radius:10px}
+ .logo{gap:9px}
+ .wm b{font-size:18px}
+ .bar .wm span{font-size:12px!important}
+ .who .btn{white-space:nowrap;font-size:13px;padding:8px 12px}
+ .screen{padding:14px max(14px,env(safe-area-inset-right,0px)) 18px max(14px,env(safe-area-inset-left,0px));gap:12px}
+ .tabs button{align-content:start;padding:8px 1px 9px;min-height:58px;line-height:1.2}
+ .tabs button svg{width:22px;height:22px}
+ .skinpick:not(.inacct){display:none!important}
+}
+/* 태블릿·PC: 왼쪽 메뉴는 스크롤해도 따라오고, 테마 버튼은 머리줄을 가리지 않게 왼쪽 아래로 */
+@media (min-width:700px){
+ .skinpick:not(.inacct){top:auto!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:max(16px,env(safe-area-inset-left,0px))}
+ .skinpick:not(.inacct) button{width:26px!important;height:26px!important}
+}
+@container app (min-width:700px){
+ .tabs{position:sticky;top:12px;align-self:start;border-right:0!important}
+ .screen{align-items:start;border-left:1px solid var(--line)}
+}
+/* 공통: 왼쪽 이름표(Preguntas 등)가 글자 단위로 끊기지 않게 */
+.li>.muted:first-child{flex:none;white-space:nowrap;overflow-wrap:normal}
+.li>.muted:first-child+span{text-align:right}
+/* PC: 빈 칸 없이 카드 채우기 */
+@container app (min-width:1080px){
+ .screen{grid-auto-flow:row dense}
+}
 </style>
 
 <div class="wrap">
