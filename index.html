@@ -646,6 +646,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @container app (min-width:1080px){
  .screen{grid-auto-flow:row dense}
 }
+.replinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.replink{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-decoration:none;border-radius:14px;padding:10px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}.replink .ri{grid-row:span 2;font-size:22px}.replink b{font-size:14.5px}.replink small{font-size:12px;opacity:.8}.replink.rj{background:#3f9483;border-color:#3f9483;color:#fff}@media (max-width:420px){.replinks{grid-template-columns:1fr}}
 </style>
 
 <div class="wrap">
@@ -983,7 +984,7 @@ function vHoy(){
       <div class="wtools"><button class="whbtn" data-act="wHide" data-k="ko" aria-pressed="${!!S.hideKo}">${S.hideKo?"Mostrar coreano":"Ocultar coreano"}</button><button class="whbtn" data-act="wHide" data-k="es" aria-pressed="${!!S.hideEs}">${S.hideEs?"Mostrar español":"Ocultar español"}</button></div>${W.size?`<div class="wstar-n">★ ${W.size} por repasar</div>`:""}
       <div class="wlist">${ws.map((w,i)=>{const bad=W.has(w[0]),hk=S.hideKo&&!rv.has("k"+i),he=S.hideEs&&!rv.has("e"+i);
         return `<div class="wrow${bad?" bad":""}"><button class="wko ko${hk?" hid":""}" data-act="${S.hideKo?"wRev":"sayk"}" data-i="k${i}" data-w="${esc(w[0])}">${bad?'<i class="wstar">★</i>':""}${hk?"Toca para ver":esc(w[0])}</button><button class="wes${he?" hid":""}" data-act="wRev" data-i="e${i}">${he?"Toca para ver":esc(m1(w[2]||w[1]||""))}</button></div>`}).join("")}</div>
-      <button class="btn block quizbig" data-act="hoyQuiz" data-n="${c.n}">Empezar quiz · ${ws.length} palabras</button></div>`})()}
+      <button class="btn block quizbig" data-act="hoyQuiz" data-n="${c.n}">Empezar quiz · ${ws.length} palabras</button>${repLinks()}</div>`})()}
   ${vSug()}
   <div class="card">
     <h3>Esta semana</h3>
@@ -996,6 +997,12 @@ function vHoy(){
     ${S.avisos.filter(v=>!v.to||avTargets(v.to).includes(ANA.gid)).map(v=>`<div class="notice" style="white-space:pre-line">${esc(v.t)}${v.d?`<div class="muted">${v.d}</div>`:""}</div>`).join("")||`<div class="muted">No hay avisos por ahora.</div>`}
   </div>`;
 }
+/* 단어 복습 카드 + 함께 복습하기 링크 (2026-12-13) */
+const REP_URL="https://claude.ai/code/artifact/c47fac77-ca34-4a40-a615-0c8ce476b163";
+const RJS_URL="https://script.google.com/macros/s/AKfycbwrRzdYoRi0Xeo9Ha8l0p25ljNX8s5r_7EVQkAaLUEVEtijfCyO-3XKFHshaNQLM968PQ/exec";
+const REP_G={int10:"intensivo10"};
+function repLinks(){const g=(ANA&&ANA.gid)||"";if(!g)return"";const k=REP_G[g]||g;
+  return `<div class="replinks"><a class="replink" target="_blank" rel="noopener" href="${REP_URL}#${encodeURIComponent(k)}"><span class="ri">🃏</span><b>Tarjetas de repaso</b><small>단어 복습 · todas tus clases</small></a><a class="replink rj" target="_blank" rel="noopener" href="${RJS_URL}?g=${encodeURIComponent(k)}"><span class="ri">👥</span><b>함께 복습하기</b><small>Quiz en vivo</small></a></div>`}
 function vClass(){
   const a=S.attendance, ro=!live();
   return `
