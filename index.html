@@ -2511,6 +2511,11 @@ start();
   const box=document.createElement("div");box.className="devpick";box.hidden=true;box.setAttribute("role","group");box.setAttribute("aria-label","미리보기");
   box.innerHTML='<div class="dprow"><button type="button" data-d="m">휴대폰</button><button type="button" data-d="t">태블릿</button><button type="button" data-d="d">PC</button></div><div class="dprow"><button type="button" data-v="prof">선생님</button><button type="button" data-v="stu">학생</button><button type="button" data-v="guest">Invitado</button></div><div class="dprow dpzoom" hidden><button type="button" data-z="-" aria-label="축소">－ 축소</button><button type="button" data-z="0" class="zl" aria-label="원래 크기로">100%</button><button type="button" data-z="+" aria-label="확대">＋ 확대</button></div><div class="dprow"><button type="button" data-r="1" style="flex:1" aria-label="새로고침">↻ 새로고침</button></div>';document.body.appendChild(box);
   let dev="d",view="prof",ov=null,Z=1;try{Z=+localStorage.getItem("mc_pvz")||1}catch(e){}
+  /* 미리보기 안에서 새 창 링크(단어 복습·함께 복습)를 누르면 휴대폰/태블릿 크기 창으로 기기 화면 위에 엽니다 (2026-12-14) */
+  window.__pvOpen=url=>{if(dev==="d"||!ov)return false;const [dw,dh]=D[dev];const fr=ov.querySelector(".frame"),r=fr?fr.getBoundingClientRect():{left:0,top:0,width:dw};
+    const W=Math.min(dw,screen.availWidth-20),H=Math.min(dh,screen.availHeight-80),bar=Math.max(0,window.outerHeight-window.innerHeight);
+    const L=Math.max(0,Math.round(window.screenX+r.left+(r.width-W)/2)),T=Math.max(0,Math.round(window.screenY+bar+r.top));
+    const w=window.open(url,"mc_pv_"+dev,"popup=yes,width="+W+",height="+H+",left="+L+",top="+T);if(w){try{w.focus()}catch(e){}return true}return false};
   const draw=()=>{{const zl=box.querySelector(".zl");if(zl)zl.textContent=Math.round(Z*100)+"%"}box.querySelector(".dpzoom").hidden=dev==="d";box.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===dev));box.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));
     if(ov){ov.remove();ov=null}if(dev==="d"&&view==="prof")return;
     const base=location.href.split("#")[0].split("?")[0]+(view==="guest"?"?as=guest":view==="stu"?"?as=student":"?as=prof")+"&v="+Date.now();
@@ -2524,6 +2529,8 @@ start();
   draw();setInterval(()=>{const prof=typeof S!=="undefined"&&S&&S.role==="prof";box.hidden=!prof;if(!prof&&ov){dev="d";view="prof";draw()}},1000)})();
 </script>
 <script>
+/* 미리보기(iframe) 안: target=_blank 링크는 기기 크기 창으로 */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!a.href)return;let f=null;try{if(window.top!==window.self)f=window.top.__pvOpen}catch(_){}if(typeof f==="function"&&f(a.href))e.preventDefault()},true);
 (function(){const L=document.querySelector(".bar .logo");if(!L)return;
 const go=()=>{try{S.clsView=null;S.allWords=false;S.inClass=false;S.hoyQuiz=false}catch(e){}const b=document.querySelector("#tabs button");if(b)b.click();window.scrollTo({top:0,behavior:"smooth"})};
 L.addEventListener("click",go);L.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});})();
