@@ -647,6 +647,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .screen{grid-auto-flow:row dense}
 }
 .replinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.replink{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-decoration:none;border-radius:14px;padding:10px 12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}.replink .ri{grid-row:span 2;font-size:22px}.replink b{font-size:14.5px}.replink small{font-size:12px;opacity:.8}.replink.rj{background:#3f9483;border-color:#3f9483;color:#fff}@media (max-width:420px){.replinks{grid-template-columns:1fr}}
+
+.auhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.aulvs{display:flex;gap:6px;flex-wrap:wrap}
+.aulv{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px}
+.aulv small{font-weight:600;font-size:10.5px;color:var(--ink2)}
+.aulv.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.aulv:disabled{opacity:.45}
+.app:has(#auPlayer){overflow:clip}
+.auplay{position:sticky;top:6px;z-index:5;gap:6px;padding:12px 14px;box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.autop{display:flex;align-items:center;gap:8px;min-width:0}
+.auname{flex:1;min-width:0;font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.auplay.idle .auname{color:var(--ink2);font-weight:600}
+.aurate{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--line);color:var(--ink2)}.aurate.chg{background:var(--accent);color:#fff}
+.aupos{display:flex;align-items:center;gap:10px}.aubar{flex:1;min-width:0;accent-color:var(--accent);height:22px}
+.autime{font-size:11.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.auctl{display:flex;justify-content:center;align-items:center;gap:clamp(6px,3vw,16px)}
+.aub{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:52px;height:52px;display:grid;place-items:center;align-content:center;gap:0;line-height:1;padding:0;flex:0 0 auto}
+.aub b{font-size:19px;font-weight:800}.aub small{font-size:10px;color:var(--ink2);font-weight:700;margin-top:1px}
+.aub.sm{width:46px;height:46px;border-style:dashed}.aub.sm b{font-size:17px}
+.aub.aupp{width:62px;height:62px;background:var(--accent);color:#fff;border:0;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}.aub.aupp svg{width:28px;height:28px}
+.aub:active{transform:scale(.94)}
+.aujump{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}.aujump::-webkit-scrollbar{display:none}
+.aujump button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.aulesson h3{margin:0;font-size:15px}
+.aulist{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.autr{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;text-align:left}
+.autr .auic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);flex:0 0 auto}.autr .auic svg{width:14px;height:14px}
+.autx{display:grid;line-height:1.2}.autx b{font-size:14px}.autx small{font-size:11px;color:var(--ink2)}
+.autr.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.autr.on .auic{background:var(--accent);color:#fff}
 </style>
 
 <div class="wrap">
@@ -688,6 +715,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <script>
 const IC = {
+  audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',
   hoy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
   clases:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
   prac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
@@ -2092,8 +2120,57 @@ function vGNivel(){
     ${bookNote()}</div>`})()}
   <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn sm alt" data-act="plReview">Ver mis respuestas</button><button class="btn sm alt" data-act="plReset">Hacer la prueba otra vez</button></div>
   ${PL.rev?`<div class="card span2"><h3>Tus respuestas</h3><div class="list">${PLQ.map((q,i)=>{const K=(PL.res&&PL.res.correct)||{},a=PL.a[q.id],ok=a===K[q.id];return `<div class="li plrev"><div><b>${i+1}.</b> ${esc(q.q)}<div class="ko">${a==null||a===-1?`<span class="muted">Sin responder</span>`:`<span style="color:${ok?"#1f7a45":"#c0392b"}">${esc(q.o[a])}</span>`}${ok||K[q.id]==null?"":` · Correcta: <b>${esc(q.o[K[q.id]])}</b>`}</div><div class="muted" style="font-size:12.5px">${esc(q.x)}</div></div><span>${ok?"✓":"✕"}</span></div>`}).join("")}</div></div>`:""}`}
-const GUEST_TABS=[["hoy","Inicio"],["clases","Clases"],["prac","Práctica"],["tareas","Tareas"],["nivel","Prueba de nivel"],["planes","Planes"]];
-const STU_TABS=[["hoy","Hoy"],["clases","Clases"],["prac","Práctica"],["tareas","Tareas"],["cuenta","Mi cuenta"]];
+
+/* ===== Audio del libro (A1…) · 2026-12-26 ===== */
+const AUDIO_LIB={A1:{title:"¡Sí se puede coreano! A1",lessons:[2,3,4,5,6,7,8].map(l=>({n:l,t:[0,1,2,3,4].map(i=>{const k=(l-2)*5+i+1;return{k,f:"audio/A1/T"+String(k).padStart(2,"0")+".mp3",name:["Diálogo 1","Diálogo 2","Escucha 1","Escucha 2","Escucha 3"][i]}})}))},A2:null,B1:null,B2:null};
+const AUD={lvl:null,cur:null,rate:1};
+const AU=(()=>{let a=document.getElementById("kyuAu");if(!a){a=document.createElement("audio");a.id="kyuAu";a.preload="metadata";a.style.display="none";document.body.appendChild(a);
+  ["timeupdate","play","pause","ended","loadedmetadata","ratechange"].forEach(ev=>a.addEventListener(ev,()=>auUI()))}return a})();
+const auFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function auTrack(){const L=AUDIO_LIB[AUD.lvl];if(!L||!AUD.cur)return null;for(const x of L.lessons)for(const t of x.t)if(t.k===AUD.cur)return Object.assign({l:x.n},t);return null}
+function auUI(){const box=document.getElementById("auPlayer");if(!box)return;try{const br=document.querySelector(".bar"),r=br&&br.getBoundingClientRect(),st=br&&getComputedStyle(br).position;box.style.top=(r&&st==="sticky"&&r.width>box.getBoundingClientRect().width*0.9?Math.round(r.height)+6:6)+"px"}catch(_){}const T=auTrack();
+  const d=AU.duration||0,c=AU.currentTime||0;
+  const bar=document.getElementById("auBar");if(bar&&!bar.dataset.drag){bar.max=d||1;bar.value=c}
+  const tm=document.getElementById("auTime");if(tm)tm.textContent=auFmt(c)+" / "+auFmt(d);
+  const pb=document.getElementById("auPP");if(pb){pb.innerHTML=AU.paused?IC.play:IC.pause;pb.setAttribute("aria-label",AU.paused?"Reproducir":"Pausa")}
+  const rt=document.getElementById("auRate");if(rt){rt.textContent=(+AU.playbackRate.toFixed(1))+"x";rt.classList.toggle("chg",Math.abs(AU.playbackRate-1)>.01)}
+  document.querySelectorAll(".autr").forEach(b=>{const on=+b.dataset.k===AUD.cur;b.classList.toggle("on",on);const ic=b.querySelector(".auic");if(ic)ic.innerHTML=on&&!AU.paused?IC.pause:IC.play});
+  const nm=document.getElementById("auName");if(nm)nm.textContent=T?`Lección ${T.l} · ${T.name}`:"Elige un audio de la lista";
+  box.classList.toggle("idle",!T)}
+function vAudio(){
+  const lv=AUDIO_LIB[AUD.lvl]?AUD.lvl:"A1";AUD.lvl=lv;const L=AUDIO_LIB[lv];
+  const lvBtns=Object.keys(AUDIO_LIB).map(k=>{const ok=!!AUDIO_LIB[k];return `<button class="aulv${lv===k?" on":""}" data-au="lvl" data-v="${k}" ${ok?"":"disabled"} aria-pressed="${lv===k}">${k}${ok?"":` <small>Pronto</small>`}</button>`}).join("");
+  const n=L.lessons.reduce((a,x)=>a+x.t.length,0);
+  setTimeout(auUI,0);
+  return `<div class="auhead"><div><h2 style="margin:0">Audio</h2><div class="muted" style="font-size:12.5px">${esc(L.title)} · ${n} audios</div></div><div class="aulvs" role="group" aria-label="Libro">${lvBtns}</div></div>
+  <div class="card span2 auplay idle" id="auPlayer">
+    <div class="autop"><span class="auname" id="auName">Elige un audio de la lista</span><span class="aurate" id="auRate">1x</span></div>
+    <div class="aupos"><input type="range" id="auBar" class="aubar" min="0" max="1" step="0.01" value="0" aria-label="Posición del audio"><span class="autime" id="auTime">0:00 / 0:00</span></div>
+    <div class="auctl">
+      <button class="aub sm" data-au="slow" aria-label="Más lento"><b>−</b><small>Lento</small></button>
+      <button class="aub" data-au="back" aria-label="Atrás 3 segundos"><b>↺</b><small>3 s</small></button>
+      <button class="aub aupp" id="auPP" data-au="pp" aria-label="Reproducir">${IC.play}</button>
+      <button class="aub" data-au="fwd" aria-label="Adelante 3 segundos"><b>↻</b><small>3 s</small></button>
+      <button class="aub sm" data-au="fast" aria-label="Más rápido"><b>+</b><small>Rápido</small></button>
+    </div>
+  </div>
+  <div class="aujump" role="navigation" aria-label="Lecciones">${L.lessons.map(x=>`<button data-au="jump" data-v="${x.n}">Lección ${x.n}</button>`).join("")}</div>
+  ${L.lessons.map(x=>`<section class="card span2 aulesson" id="auL${x.n}"><h3>Lección ${x.n}</h3><div class="aulist">${x.t.map(t=>`<button class="autr" data-au="play" data-k="${t.k}"><span class="auic">${IC.play}</span><span class="autx"><b>${t.name}</b><small>Track ${String(t.k).padStart(2,"0")}</small></span></button>`).join("")}</div></section>`).join("")}`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-au]");if(!b)return;const a=b.dataset.au;
+  if(a==="lvl"){AUD.lvl=b.dataset.v;render();return}
+  if(a==="jump"){const el=document.getElementById("auL"+b.dataset.v),pl=document.getElementById("auPlayer");if(el){const off=(pl?pl.getBoundingClientRect().height:0)+(parseInt(pl&&pl.style.top)||0)+10;window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:"smooth"})}return}
+  if(a==="play"){const k=+b.dataset.k;if(AUD.cur===k){AU.paused?AU.play():AU.pause();return}const T=AUDIO_LIB[AUD.lvl].lessons.flatMap(x=>x.t).find(t=>t.k===k);AUD.cur=k;AU.src=T.f;AU.playbackRate=AUD.rate;AU.play().catch(()=>{});auUI();return}
+  if(!AUD.cur){if(typeof toast==="function")toast("Primero elige un audio");return}
+  if(a==="pp"){AU.paused?AU.play().catch(()=>{}):AU.pause()}
+  else if(a==="back"){AU.currentTime=Math.max(0,AU.currentTime-3)}
+  else if(a==="fwd"){AU.currentTime=Math.min(AU.duration||0,AU.currentTime+3)}
+  else if(a==="slow"||a==="fast"){AUD.rate=Math.round(Math.min(1.5,Math.max(0.5,AU.playbackRate+(a==="fast"?0.1:-0.1)))*10)/10;AU.playbackRate=AUD.rate}
+  auUI()});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="auBar"){e.target.dataset.drag="1";const tm=document.getElementById("auTime");if(tm)tm.textContent=auFmt(+e.target.value)+" / "+auFmt(AU.duration)}});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="auBar"){AU.currentTime=+e.target.value;delete e.target.dataset.drag;auUI()}});
+
+const GUEST_TABS=[["hoy","Inicio"],["clases","Clases"],["prac","Práctica"],["audio","Audio"],["tareas","Tareas"],["nivel","Prueba de nivel"],["planes","Planes"]];
+const STU_TABS=[["hoy","Hoy"],["clases","Clases"],["prac","Práctica"],["audio","Audio"],["tareas","Tareas"],["cuenta","Mi cuenta"]];
 const PROF_TABS=[["panel","오늘"],["stu","학생"],["acc","접속"],["ins","수강신청"],["priv","1:1"],["tareas","숙제"],["exam","시험"]];
 
 /* ===== 접속 현황 (관리자) · 2026-11-23 ===== */
@@ -2117,13 +2194,13 @@ function render(){try{document.body.dataset.r=(S.role==="vivo"||S.role==="oyente
   const tabs=prof?PROF_TABS:S.role==="guest"?GUEST_TABS:STU_TABS;
   const cur=prof?S.profTab:S.tab;
   $("#tabs").style.setProperty("--n",tabs.length);
-  const icm={hoy:IC.hoy,clases:IC.clases,prac:IC.prac,tareas:IC.tareas,cuenta:IC.cuenta,planes:IC.ins,nivel:IC.exam,panel:IC.panel,stu:IC.cuenta,acc:IC.att||IC.cuenta,priv:IC.one,att:IC.att,ins:IC.ins,exam:IC.exam};
+  const icm={audio:IC.audio,hoy:IC.hoy,clases:IC.clases,prac:IC.prac,tareas:IC.tareas,cuenta:IC.cuenta,planes:IC.ins,nivel:IC.exam,panel:IC.panel,stu:IC.cuenta,acc:IC.att||IC.cuenta,priv:IC.one,att:IC.att,ins:IC.ins,exam:IC.exam};
   $("#tabs").innerHTML=tabs.map(([k,t])=>`<button data-tab="${k}" ${cur===k?'aria-current="page"':""}>${icm[k]}${t}</button>`).join("");
   let h;
   if(prof){h={panel:vPanel,stu:vStudents,acc:vAccess,priv:vPriv,att:vRoll,ins:vIns,tareas:vHwReview,exam:vGen}[S.profTab]()}
-  else if(S.role==="guest"){h={hoy:vGHoy,clases:vGClases,prac:vGPrac,tareas:vGTareas,nivel:vGNivel,planes:vGPlanes}[S.tab]()}
+  else if(S.role==="guest"){h={hoy:vGHoy,clases:vGClases,prac:vGPrac,audio:vAudio,tareas:vGTareas,nivel:vGNivel,planes:vGPlanes}[S.tab]()}
   else if(S.inClass){h=adminBar()+vClass()}
-  else{h=adminBar()+{hoy:vHoy,clases:vClases,prac:vPrac,tareas:vTareas,cuenta:vCuenta}[S.tab]()}
+  else{h=adminBar()+{hoy:vHoy,clases:vClases,prac:vPrac,audio:vAudio,tareas:vTareas,cuenta:vCuenta}[S.tab]()}
   $("#screen").innerHTML=h;
 }
 
